@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Book Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="eef">
+    <img src="wood.avif" class="add">
+    <div class="ayy">
+        <h1>Manage Books</h1>
+    </div>
+    <div class="rr">
+        <h3>Add Book</h3>
+        <label for="bookName">Enter Book Name:</label><br>
+        <input type="text" id="bookName"><br><br>
+        <label for="authorName">Enter Author Name:</label><br>
+        <input type="text" id="authorName"><br><br>
+        <label for="bookId">Enter Book ID:</label><br>
+        <input type="text" id="bookId"><br><br>
+        <button type="button" onclick="addRow()" class="butt">Add Book</button>
+    </div>
+    
+    <div class="rrr">
+        <h3>Delete Book</h3>
+        <label for="deleteBookId">Enter Book ID:</label><br>
+        <input type="text" id="deleteBookId"><br><br>
+        <button type="button" onclick="deleteBook()" class="butt">Delete Book</button>
+    </div>
+    <div class="r">
+        <h3>Search Book</h3>
+        <label for="searchInput">Enter Book ID:</label><br>
+        <input type="text" id="searchInput"><br><br>
+        <button type="button" onclick="searchBook()" class="butt">Search Book</button>
+        <button type="button" onclick="showAll()" class="butt">Show All</button>
+    </div>
+    <div class="tablecont">
+        <h2>Books List</h2>
+        <table id="bookTable" class="books-table">
+            <thead>
+                <tr>
+                    <th>Book Name</th>
+                    <th>Author Name</th>
+                    <th>Book ID</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+    </div>
+
+    <script>
+        function deleteRow(btn) {
+            var table = document.getElementById("bookTable");
+            var i = 0;
+            while (i < table.rows.length) {
+                var cells = table.rows[i].getElementsByTagName("td");
+                var j = 0;
+                while (j < cells.length) {
+                    if (cells[j].innerHTML == btn.outerHTML) {
+                        table.deleteRow(i);
+                        alert("Book deleted successfully!");
+                        return;
+                    }
+                    j++;
+                }
+                i++;
+            }
+        }
+
+        function addRow() {
+            var name = document.getElementById("bookName").value;
+            var author = document.getElementById("authorName").value;
+            var id = document.getElementById("bookId").value;
+
+            if (name == "" || author == "" || id == "") {
+                alert("Please fill in all fields: Book Name, Author Name, and Book ID");
+                return;
+            }
+
+            var table = document.getElementById("bookTable");
+            var row = table.insertRow();
+
+            var cell1 = row.insertCell(0);
+            var cell2 = row.insertCell(1);
+            var cell3 = row.insertCell(2);
+            var cell4 = row.insertCell(3);
+
+            cell1.innerHTML = name;
+            cell2.innerHTML = author;
+            cell3.innerHTML = id;
+            cell4.innerHTML = "<button onclick='deleteRow(this)' class='delete-btn'>Delete</button>";
+
+            alert("Book '" + name + "' added successfully!");
+            
+            document.getElementById("bookName").value = "";
+            document.getElementById("authorName").value = "";
+            document.getElementById("bookId").value = "";
+        }
+
+        function deleteBook() {
+            var deleteBookId = document.getElementById("deleteBookId").value;
+            
+            if (deleteBookId == "") {
+                alert("Please enter a Book ID to delete");
+                return;
+            }
+
+            var table = document.getElementById("bookTable");
+            var found = false;
+            
+            for (var i = table.rows.length - 1; i > 0; i--) {
+                var cells = table.rows[i].getElementsByTagName("td");
+                if (cells[2].innerHTML == deleteBookId) {
+                    var bookName = cells[0].innerHTML;
+                    table.deleteRow(i);
+                    alert("Book '" + bookName + "' deleted successfully!");
+                    document.getElementById("deleteBookId").value = "";
+                    found = true;
+                    break;
+                }
+            }
+            
+            if (!found) {
+                alert("Book ID not found!");
+            }
+        }
+
+        function searchBook() {
+            var input = document.getElementById("searchInput").value.toLowerCase();
+            var table = document.getElementById("bookTable");
+            var rows = table.getElementsByTagName("tr");
+
+            var i = 1;
+            while (i < rows.length) {
+                var cell = rows[i].getElementsByTagName("td")[2];
+                if (cell.innerHTML.toLowerCase().indexOf(input) > -1) {
+                    rows[i].style.display = "";
+                } 
+                else {
+                    rows[i].style.display = "none";
+                }
+                i++;
+            }
+        }
+
+        function showAll() {
+            var table = document.getElementById("bookTable");
+            var rows = table.getElementsByTagName("tr");
+
+            var i = 1;
+            while (i < rows.length) {
+                rows[i].style.display = "";
+                i++;
+            }
+            document.getElementById("searchInput").value = "";
+        }
+    </script>
+</body>
